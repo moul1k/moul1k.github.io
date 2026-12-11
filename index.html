@@ -35,12 +35,14 @@
       .site-header::before { content: ""; position: fixed; inset: 0 0 auto; z-index: 2; height: 2px; background: var(--orange); transform-origin: left; animation: reading-progress linear both; animation-timeline: scroll(root block); pointer-events: none; }
     }
     .header-inner { display: flex; justify-content: space-between; align-items: center; gap: .75rem 1.5rem; min-height: 4.4rem; }
-    .wordmark { display: inline-flex; align-items: center; gap: .65rem; font-weight: 700; letter-spacing: -.02em; }
-    .wordmark::before { content: ""; width: .68rem; height: .68rem; background: var(--orange); }
+    .wordmark { display: inline-block; font-weight: 700; letter-spacing: -.02em; }
     .nav, .links { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.45rem; }
     .nav a { padding: .3rem 0; font-size: .86rem; color: var(--muted); }
     .nav a:hover, .text-link:hover, summary:hover, .footer-links a:hover { color: var(--orange); }
     .nav .resume { color: var(--orange); }
+    :is(.wordmark, .nav a, .footer-links a) { position: relative; }
+    :is(.wordmark, .nav a, .footer-links a)::after { content: ""; position: absolute; inset: auto 0 0; height: 1px; background: var(--orange); transform: scaleX(0); transform-origin: left; transition: transform 200ms ease-out; }
+    :is(.wordmark, .nav a, .footer-links a):is(:hover, :focus-visible)::after { transform: scaleX(1); }
     .hero { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, .65fr); align-items: center; gap: clamp(2rem, 7vw, 7rem); padding-block: clamp(3.5rem, 6vw, 5.5rem); }
     .label { color: var(--orange); font: .75rem/1.5 var(--mono); letter-spacing: .095em; text-transform: uppercase; }
     .hero-copy { animation: arrive 460ms ease-out both; }
@@ -51,7 +53,8 @@
     .hero p + p { margin-top: .65rem; }
     .hero-actions { margin-top: 1.75rem; }
     .primary { display: inline-flex; min-height: 2.8rem; align-items: center; gap: .8rem; padding: .6rem .95rem; border: 1px solid var(--orange); background: var(--orange); color: #16100c; font-weight: 700; font-size: .89rem; }
-    .primary:hover { background: var(--ink); border-color: var(--ink); }
+    .primary:hover, .primary:focus-visible { background: var(--ink); border-color: var(--ink); }
+    .primary { transition: background-color 180ms ease, border-color 180ms ease, translate 180ms ease, scale 180ms ease, box-shadow 180ms ease; }
     .text-link { display: inline-flex; min-height: 2.4rem; align-items: center; gap: .42rem; color: var(--ink); font-weight: 700; font-size: .875rem; }
     .arrow { display: inline-block; color: var(--orange); transition: transform 200ms ease; }
     .text-link:hover .arrow, .text-link:focus-visible .arrow { transform: translate(2px, -2px); }
@@ -60,12 +63,13 @@
     .portrait { position: relative; isolation: isolate; width: min(100% - 1rem, 16.25rem); margin-inline: auto; padding: .58rem; border: 1px solid var(--line); background: #151412; animation: arrive 620ms 100ms ease-out both; }
     .portrait::before { content: ""; position: absolute; inset: .55rem -.6rem -.6rem .55rem; z-index: -1; border-right: 1px solid var(--orange); border-bottom: 1px solid var(--orange); transform-origin: bottom right; animation: frame-in 750ms 210ms cubic-bezier(.22, 1, .36, 1) backwards; pointer-events: none; }
     .portrait img { display: block; width: 100%; height: auto; aspect-ratio: 1.15; object-fit: cover; object-position: center 38%; filter: saturate(.72); }
+    .portrait-crop { overflow: hidden; }
     .section { border-top: 1px solid var(--line); padding-block: clamp(2.65rem, 5.9vw, 5.6rem); }
     .section h2 { margin-bottom: 1.6rem; font-size: clamp(2.2rem, 4.4vw, 4.1rem); letter-spacing: -.06em; }
     .section h2::after { content: ""; display: block; width: 2.15rem; height: 1px; margin-top: .77rem; background: var(--orange); transform-origin: left; }
     .section h2.entering::after { animation: trace-in 560ms 95ms ease-out both; }
     .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
-    .card { display: flex; flex-direction: column; gap: .85rem; min-width: 0; padding: clamp(1.15rem, 2.8vw, 2.35rem); border: 1px solid var(--line); background: var(--panel); transition: border-color 180ms ease, background-color 180ms ease; }
+    .card { position: relative; isolation: isolate; display: flex; flex-direction: column; gap: .85rem; min-width: 0; padding: clamp(1.15rem, 2.8vw, 2.35rem); border: 1px solid var(--line); background: var(--panel); transition: border-color 180ms ease, background-color 180ms ease, translate 220ms ease, box-shadow 220ms ease; }
     .card:hover, .card:focus-within { border-color: #985e40; background: #1b1916; }
     .project-pair { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); border-block: 1px solid var(--line); }
     .project-pair .card { border: 0; background: transparent; }
@@ -105,8 +109,8 @@
     details { border-top: 1px solid var(--line); }
     summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 0; cursor: pointer; list-style: none; font-weight: 700; }
     summary::-webkit-details-marker { display: none; }
-    summary::after { content: "+"; color: var(--orange); font: 1.3rem/1 var(--mono); }
-    details[open] summary::after { content: "−"; }
+    summary::after { content: ""; flex: 0 0 .76rem; height: .76rem; color: var(--orange); background: linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat, linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat; transition: background-size 190ms ease, rotate 190ms ease; }
+    details[open] > summary::after { background-size: 1px 100%, 1px 0; rotate: 90deg; }
     .archive-list, .publication-list { margin: 0; padding: 0; list-style: none; }
     .archive-list li, .publication-list li { padding: .6rem 0; color: var(--muted); }
     .archive-list a, .publication-list a { color: var(--ink); text-decoration: underline; text-decoration-color: #746c61; text-underline-offset: .22em; }
@@ -115,6 +119,17 @@
     .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .7rem 2rem; }
     .footer-copy { font-size: .86rem; }
     .footer-links a { font-size: .86rem; padding-block: .35rem; }
+    @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+      .cards > .card:is(:hover, :focus-within) { translate: 0 -4px; box-shadow: 0 14px 26px #0005; }
+      .card::before { content: ""; position: absolute; z-index: -1; inset: 0; background: radial-gradient(15rem circle at var(--pointer-x, 50%) var(--pointer-y, 50%), #ff975c1f, transparent 100%); opacity: 0; transition: opacity 220ms ease; pointer-events: none; }
+      .card:hover::before { opacity: 1; }
+      .primary:is(:hover, :focus-visible) { translate: 0 -2px; box-shadow: 0 6px 18px #ff975c26; }
+      .portrait img { transition: scale 360ms cubic-bezier(.22, 1, .36, 1), filter 260ms ease-out; }
+      .portrait:hover img { scale: 1.045; filter: saturate(.96); }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .primary:active { scale: .97; }
+    }
     @keyframes arrive { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes frame-in { from { opacity: 0; transform: scale(.88); } to { opacity: 1; transform: scale(1); } }
     @keyframes enter-section { from { opacity: .72; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
@@ -147,6 +162,7 @@
       html { scroll-behavior: auto; }
       *, *::before, *::after { animation: none !important; transition: none !important; }
       .site-header::before { display: none; }
+      .text-link:is(:hover, :focus-visible) .arrow, .primary:is(:hover, :focus-visible) .arrow { transform: none; }
     }
   </style>
 </head>
@@ -176,7 +192,7 @@
         </div>
       </div>
       <figure class="portrait">
-        <img src="profile.jpeg" alt="Moulik Kumar" fetchpriority="high">
+        <div class="portrait-crop"><img src="profile.jpeg" alt="Moulik Kumar" fetchpriority="high"></div>
       </figure>
     </section>
 
@@ -341,6 +357,15 @@
   </footer>
   <script>
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const interactiveHover = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+    document.querySelector('.cards').addEventListener('pointermove', event => {
+      if (!interactiveHover.matches || event.pointerType === 'touch') return;
+      const card = event.target.closest('.card');
+      if (!card) return;
+      const bounds = card.getBoundingClientRect();
+      card.style.setProperty('--pointer-x', event.clientX - bounds.left + 'px');
+      card.style.setProperty('--pointer-y', event.clientY - bounds.top + 'px');
+    }, { passive: true });
     if ('IntersectionObserver' in window && !reducedMotion.matches) {
       const entrances = new IntersectionObserver(entries => {
         for (const entry of entries) {
