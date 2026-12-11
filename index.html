@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10100f">
+  <meta name="description" content="Moulik Kumar builds and evaluates applied AI systems. Selected work in agent evaluation, music retrieval, and NLP.">
+  <title>Moulik Kumar · Applied AI &amp; ML</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #10100f;
+      --panel: #181816;
+      --ink: #f1eee7;
+      --muted: #b8b4ad;
+      --line: #393630;
+      --orange: #ff975c;
+      --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--background); color: var(--ink); font: 1rem/1.55 var(--sans); }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible, summary:focus-visible { outline: 2px solid var(--orange); outline-offset: 5px; }
+    a, summary { transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease; }
+    button, summary { -webkit-tap-highlight-color: transparent; }
+    h1, h2, h3, p, figure { margin: 0; }
+    h1, h2, h3 { line-height: 1.04; text-wrap: balance; }
+    .wrap { width: min(100% - 3rem, 74rem); margin-inline: auto; }
+    .skip { position: fixed; top: 1rem; left: 1rem; z-index: 2; transform: translateY(-200%); padding: .6rem 1rem; background: var(--orange); color: #15110d; }
+    .skip:focus { transform: none; }
+    .site-header { border-bottom: 1px solid var(--line); }
+    .header-inner { display: flex; justify-content: space-between; align-items: center; gap: .75rem 1.5rem; min-height: 4.4rem; }
+    .wordmark { display: inline-flex; align-items: center; gap: .65rem; font-weight: 700; letter-spacing: -.02em; }
+    .wordmark::before { content: ""; width: .68rem; height: .68rem; background: var(--orange); }
+    .nav, .links { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.45rem; }
+    .nav a { padding: .3rem 0; font-size: .86rem; color: var(--muted); }
+    .nav a:hover, .text-link:hover, summary:hover, .footer-links a:hover { color: var(--orange); }
+    .nav .resume { color: var(--orange); }
+    .hero { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); align-items: center; gap: clamp(2rem, 7vw, 7rem); padding-block: clamp(3.5rem, 6vw, 5.5rem); }
+    .label { color: var(--orange); font: .75rem/1.5 var(--mono); letter-spacing: .095em; text-transform: uppercase; }
+    .hero-copy { animation: arrive 460ms ease-out both; }
+    .hero h1 { max-width: 9.2ch; margin-block: 1rem 1.45rem; font-size: clamp(3.75rem, 8.45vw, 7.5rem); font-weight: 700; letter-spacing: -.066em; line-height: .89; }
+    .hero h1 span { display: block; }
+    .hero p:not(.label) { max-width: 34rem; font-size: clamp(1.06rem, 1.65vw, 1.27rem); color: var(--muted); }
+    .hero p + p { margin-top: .65rem; }
+    .hero-actions { margin-top: 1.75rem; }
+    .primary { display: inline-flex; min-height: 2.8rem; align-items: center; gap: .8rem; padding: .6rem .95rem; border: 1px solid var(--orange); background: var(--orange); color: #16100c; font-weight: 700; font-size: .89rem; }
+    .primary:hover { background: var(--ink); border-color: var(--ink); }
+    .text-link { display: inline-flex; min-height: 2.4rem; align-items: center; gap: .42rem; color: var(--ink); font-weight: 700; font-size: .875rem; }
+    .arrow { color: var(--orange); }
+    .primary .arrow { color: inherit; }
+    .art { position: relative; animation: arrive 620ms 80ms ease-out both; }
+    .art::before { content: ""; position: absolute; inset: -.55rem -.55rem auto auto; width: 2.1rem; height: 2.1rem; border-top: 1px solid var(--orange); border-right: 1px solid var(--orange); pointer-events: none; }
+    .art-image { display: block; width: 100%; height: auto; aspect-ratio: 1.28; object-fit: cover; object-position: 47% 50%; filter: saturate(.83); background: #36291f; }
+    .art-fallback .art-image { object-position: center 36%; filter: saturate(.68); }
+    .art-fallback figcaption { visibility: hidden; }
+    .art figcaption { margin-top: .7rem; color: var(--muted); font: .7rem/1.5 var(--mono); }
+    .art figcaption a { text-decoration: underline; text-underline-offset: .2em; text-decoration-color: #746c61; }
+    .art figcaption a:hover { color: var(--orange); }
+    .section { border-top: 1px solid var(--line); padding-block: clamp(2.65rem, 5.9vw, 5.6rem); }
+    .section h2 { margin-bottom: 1.6rem; font-size: clamp(2.2rem, 4.4vw, 4.1rem); letter-spacing: -.06em; }
+    .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+    .card { display: flex; flex-direction: column; gap: .85rem; min-width: 0; padding: clamp(1.15rem, 2.8vw, 2.35rem); border: 1px solid var(--line); background: var(--panel); transition: border-color 180ms ease, background-color 180ms ease; }
+    .card:hover, .card:focus-within { border-color: #985e40; background: #1b1916; }
+    .card h3, .row h3 { font-size: clamp(1.45rem, 2.5vw, 2.3rem); letter-spacing: -.046em; }
+    .card p:not(.label), .row p:not(.label), .footer-copy { color: var(--muted); }
+    .card .evidence { margin-top: auto; padding-top: .72rem; border-top: 1px solid var(--line); font-size: .88rem; }
+    .evidence strong { color: var(--ink); }
+    .feature { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: clamp(1.5rem, 6vw, 6rem); }
+    .feature .card-copy { display: grid; gap: .85rem; }
+    .result { align-self: center; min-width: 0; display: grid; gap: .7rem; padding-left: clamp(1rem, 3vw, 2rem); border-left: 1px solid var(--line); }
+    .result .numbers { color: var(--ink); font-size: clamp(1.9rem, 3.9vw, 3.45rem); font-weight: 700; letter-spacing: -.065em; line-height: 1.05; font-variant-numeric: tabular-nums; }
+    .result .numbers .arrow { padding-inline: .19rem; font-weight: 400; }
+    .caption { font-size: .82rem; }
+    .row { display: grid; grid-template-columns: minmax(0, .65fr) minmax(0, 1.35fr); gap: 1rem 2rem; padding-block: 1.4rem; border-top: 1px solid var(--line); }
+    .row .label { margin-bottom: .35rem; }
+    .row .links { margin-top: .46rem; }
+    details { border-top: 1px solid var(--line); }
+    summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 0; cursor: pointer; list-style: none; font-weight: 700; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--orange); font: 1.3rem/1 var(--mono); }
+    details[open] summary::after { content: "−"; }
+    .archive-list, .publication-list { margin: 0; padding: 0; list-style: none; }
+    .archive-list li, .publication-list li { padding: .6rem 0; color: var(--muted); }
+    .archive-list a, .publication-list a { color: var(--ink); text-decoration: underline; text-decoration-color: #746c61; text-underline-offset: .22em; }
+    .archive-list a:hover, .publication-list a:hover { color: var(--orange); }
+    .site-footer { border-top: 1px solid var(--line); padding-block: 2.2rem; }
+    .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .7rem 2rem; }
+    .footer-copy { font-size: .86rem; }
+    .footer-links a { font-size: .86rem; padding-block: .35rem; }
+    @keyframes arrive { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 53rem) {
+      .hero { gap: 2rem; }
+      .hero h1 { font-size: clamp(3.45rem, 10vw, 5.8rem); }
+    }
+    @media (max-width: 42rem) {
+      .wrap { width: calc(100% - 2.2rem); }
+      .header-inner { flex-direction: column; align-items: flex-start; gap: .38rem; padding-block: .72rem; }
+      .nav { gap: .15rem 1rem; }
+      .nav a { font-size: .8rem; }
+      .hero, .cards, .feature, .row { grid-template-columns: minmax(0, 1fr); }
+      .hero { padding-block: 3rem; }
+      .hero h1 { margin-block: .8rem 1.15rem; font-size: clamp(3.5rem, 14vw, 5.8rem); }
+      .art { max-width: 30rem; }
+      .art-image { aspect-ratio: 1.5; }
+      .result { border-left: 0; border-top: 1px solid var(--line); padding: .85rem 0 0; }
+    }
+    @media (max-width: 23rem) {
+      .hero h1 { font-size: 3.3rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="#top">Moulik Kumar</a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#work">Work</a>
+        <a href="#experience">Experience</a>
+        <a href="#research">Research</a>
+        <a class="resume" href="https://drive.google.com/file/d/1-Qs7GMrYQS9frWF9qI4hYe8L7YPGWXr-/view?usp=sharing">Résumé <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <section class="hero" aria-labelledby="intro-heading">
+      <div class="hero-copy">
+        <p class="label">Applied AI &amp; machine learning</p>
+        <h1 id="intro-heading">Moulik <span>Kumar</span></h1>
+        <p>I build AI systems for retrieval and decision support, and design evaluations to see where they fail.</p>
+        <p>MS in Data Science at CU Boulder. BS in Physics from IIT Kharagpur.</p>
+        <div class="links hero-actions">
+          <a class="primary" href="#work">Selected work <span class="arrow" aria-hidden="true">↓</span></a>
+          <a class="text-link" href="https://github.com/moul1k">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <figure class="art art-fallback">
+        <img class="art-image" src="profile.jpeg" alt="Moulik Kumar" fetchpriority="high">
+        <figcaption><a href="https://publications.artic.edu/node/135599">Claude Monet · <cite>Stacks of Wheat (End of Summer)</cite>, 1890–91</a></figcaption>
+      </figure>
+    </section>
+
+    <section class="section" id="work" aria-labelledby="work-heading">
+      <h2 id="work-heading">Selected work</h2>
+      <div class="cards">
+        <article class="card feature">
+          <div class="card-copy">
+            <p class="label">Honda 99P Labs · Industry capstone</p>
+            <h3>Agent Evaluator Kit</h3>
+            <p>I developed the initial evaluation framework for a meeting-transcript agent, testing whether action items, owners, deadlines, and calendar proposals were supported by evidence. My work contributed rubric design, judge auditing, and human-review workflows to our team’s reusable evaluation kit.</p>
+            <div class="links">
+              <a class="text-link" href="https://github.com/moul1k/agent-evaluator-kit">Repository <span class="arrow" aria-hidden="true">↗</span></a>
+              <a class="text-link" href="https://github.com/moul1k/transciption_agent_eval/blob/main/docs/results/developer-audit-2026-10-20.md">Rubric experiment <span class="arrow" aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <div class="result">
+            <p class="label">Rubric scope experiment</p>
+            <p class="numbers">26/36 <span class="arrow" aria-label="to">→</span> 36/36</p>
+            <p class="caption">Matches with authored expectations before and after narrowing one criterion, across repeated judgments.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <p class="label">Search &amp; recommendation</p>
+          <h3>MuseGraph</h3>
+          <p>A music discovery system that searches by melody, harmony, and rhythm across 3,867 tracks. A local model handles paraphrased requests while a symbolic ranker scores the music.</p>
+          <p class="evidence"><strong>16/30 → 30/30 turns passed</strong> in an authored, held-out dialogue replay when adding the model fallback to the command grammar.</p>
+          <div class="links">
+            <a class="text-link" href="https://moul1k.github.io/MuseGraph/portfolio/">Demo <span class="arrow" aria-hidden="true">↗</span></a>
+            <a class="text-link" href="https://github.com/moul1k/MuseGraph">Repository <span class="arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="card">
+          <p class="label">Code generation &amp; verification</p>
+          <h3>QuanBench Agent</h3>
+          <p>A Qiskit code-generation agent that uses simulator checks and circuit analysis to classify failures and guide iterative repair.</p>
+          <p class="evidence"><strong>11 of 16 selected tasks passed</strong> within five attempts. Two passed on the first attempt.</p>
+          <div class="links">
+            <a class="text-link" href="https://github.com/moul1k/quanbench-agent-natural-language">Repository <span class="arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="card">
+          <p class="label">Experiment tooling</p>
+          <h3>Loggy</h3>
+          <p>A local experiment journal that imports benchmark artifacts, compares runs, and links engineering decisions to their evidence.</p>
+          <div class="links">
+            <a class="text-link" href="https://github.com/moul1k/Loggy">Repository <span class="arrow" aria-hidden="true">↗</span></a>
+            <a class="text-link" href="https://github.com/moul1k/Loggy/releases">Releases <span class="arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="card">
+          <p class="label">Scientific machine learning</p>
+          <h3>Heusler Alloys</h3>
+          <p>I explored how composition and crystal structure can predict thermodynamic stability, using boosted trees and a crystal graph neural network.</p>
+          <div class="links">
+            <a class="text-link" href="https://github.com/moul1k/heusler-alloys-ml">Repository <span class="arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="experience" aria-labelledby="experience-heading">
+      <h2 id="experience-heading">Experience</h2>
+      <article class="row">
+        <div>
+          <p class="label">Machine learning intern · CTO team</p>
+          <h3>PubMatic</h3>
+        </div>
+        <div>
+          <p>I worked on multimodal machine learning for political video ads during the 2024 U.S. election cycle, combining video frames, OCR, audio, and advertiser metadata. I also contributed to advertiser entity resolution using fuzzy matching and named entity recognition.</p>
+          <div class="links"><a class="text-link" href="https://www.ijcaonline.org/archives/volume186/number46/multi-modal-machine-learning-for-political-video-advertisement-analysis-integrating-audio-textual-and-visual-features/">Published paper <span class="arrow" aria-hidden="true">↗</span></a></div>
+        </div>
+      </article>
+      <article class="row">
+        <div>
+          <p class="label">NLP research intern</p>
+          <h3>IISER Bhopal</h3>
+        </div>
+        <div>
+          <p>I developed a literary subgenre classifier for the Brown Corpus, combining a hierarchical attention network with lexical and syntactic features.</p>
+          <div class="links"><a class="text-link" href="https://github.com/moul1k/subgenre_classification">Repository <span class="arrow" aria-hidden="true">↗</span></a></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="section" id="research" aria-labelledby="research-heading">
+      <h2 id="research-heading">Research &amp; publications</h2>
+      <article class="row">
+        <div>
+          <p class="label">Ongoing · With Maria Antoniak</p>
+          <h3>Generated Clichés</h3>
+        </div>
+        <div>
+          <p>We’re designing a span-annotation study of overused expressions in model-generated fiction. Literary experts highlight the shortest complete phrase they recognize as cliché. The planned analysis asks where readers agree, how clichés vary by genre and dialogue, and whether models can detect the same phrases.</p>
+          <div class="links"><a class="text-link" href="https://maria-antoniak.github.io/">Maria Antoniak <span class="arrow" aria-hidden="true">↗</span></a></div>
+        </div>
+      </article>
+      <details>
+        <summary>Publications</summary>
+        <ul class="publication-list">
+          <li><a href="https://www.ijcaonline.org/archives/volume186/number46/multi-modal-machine-learning-for-political-video-advertisement-analysis-integrating-audio-textual-and-visual-features/">Multi-Modal Machine Learning for Political Video Advertisement Analysis</a></li>
+          <li><a href="https://drive.google.com/file/d/1GPjbZ0KNkRzsak2oeGqKfjWsh2IO8HDt/view?usp=sharing">Building Resilience through ESG: Evaluating Indian PSUs</a></li>
+        </ul>
+      </details>
+      <details>
+        <summary>Earlier projects</summary>
+        <ul class="archive-list">
+          <li><a href="https://moul1k.github.io/ml_for_data_science_project_website/">Exoplanet Research</a></li>
+          <li><a href="https://github.com/moul1k/reddit_vs_gutenberg_mini">Lexical and stylistic differences between Gutenberg and WritingPrompts</a></li>
+          <li><a href="https://github.com/moul1k/quantum_prison_dilemma">Quantum Treatment of the Prisoner’s Dilemma</a></li>
+          <li><a href="https://github.com/moul1k/project_reports/blob/main/Mini%20Project%20(2).pdf">Diffusion-Limited Aggregation</a></li>
+          <li>Learning to Control Active Matter</li>
+        </ul>
+      </details>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p class="footer-copy">Moulik Kumar · Boulder, Colorado</p>
+      <nav class="links footer-links" aria-label="Contact links">
+        <a href="mailto:moulik.kumar@colorado.edu">Email</a>
+        <a href="https://www.linkedin.com/in/moulikkumar/">LinkedIn</a>
+        <a href="https://github.com/moul1k">GitHub</a>
+      </nav>
+    </div>
+  </footer>
+  <script>
+    const artwork = new Image();
+    artwork.addEventListener('load', () => {
+      const artImage = document.querySelector('.art-image');
+      artImage.src = artwork.src;
+      artImage.alt = 'Two stacks of wheat in warm late-summer light, painted by Claude Monet';
+      artImage.closest('figure').classList.remove('art-fallback');
+    }, { once: true });
+    artwork.src = 'https://upload.wikimedia.org/wikipedia/commons/b/b8/Wheatstacks_%28End_of_Summer%29%2C_1890-91_%28190_Kb%29%3B_Oil_on_canvas%2C_60_x_100_cm_%2823_5-8_x_39_3-8_in%29%2C_The_Art_Institute_of_Chicago.jpg';
+  </script>
+</body>
+</html>
