@@ -40,11 +40,13 @@
         <div class="feature-copy">
           <p class="eyebrow">Honda Research Institute / 99P Labs</p>
           <h3 id="evaluator-title">Agent Evaluator Kit</h3>
-          <p>I designed the initial evaluation framework for a meeting-transcript agent. Rule-based checks evaluated fields such as dates, and model judges assessed what the transcript supported. I used controlled failures to test the judges themselves, including cases where a proposed action looked reasonable but lacked evidence.</p>
-          <p>The team’s toolkit normalizes inputs, outputs, tool traces, and final state into typed records. It preserves verdicts and evidence for auditing and supports independent human review.</p>
+          <p>A cross-domain evaluation harness for transcription, data-analysis, and scheduling agents. I designed the original transcription evaluator and contributed rubric experiments and human-review workflows to the shared toolkit.</p>
+          <p><strong>What’s different.</strong> The kit records outputs, tool traces, and final state separately. It combines deterministic checks with criterion-specific model judges, then tests the judges themselves by corrupting outputs or removing evidence and checking how their verdicts change.</p>
+          <p><strong>Impact in practice.</strong> On three controlled repair tasks with the open-source coding agent Aider, the kit caught all three failed attempts even though Aider exited successfully. The source files were unchanged. Artifact checks exposed a failure that exit-code monitoring would have missed.</p>
           <div class="links">
+            <a class="out article-link" target="_blank" rel="noopener noreferrer" href="https://medium.com/99p-labs/evaluating-the-evaluators-of-ai-agents-42c2f9dc623a">Read the 99P Labs article</a>
             <a class="out" target="_blank" rel="noopener noreferrer" href="https://github.com/moul1k/agent-evaluator-kit">Repository</a>
-            <a class="out" target="_blank" rel="noopener noreferrer" href="https://github.com/moul1k/transciption_agent_eval/blob/main/docs/results/developer-audit-2026-10-20.md">Rubric experiment</a>
+            <a class="out" target="_blank" rel="noopener noreferrer" href="https://github.com/moul1k/agent-evaluator-kit/blob/main/docs/aider-application-2026-11-16.md">Aider case study</a>
           </div>
         </div>
         <figure class="rubric evidence" data-evidence>
@@ -54,6 +56,7 @@
             <div><dt>Scoped criterion</dt><dd>36/36 <span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--share: 100%"></span></span></dd></div>
           </dl>
           <p>Matches with authored expectations across repeated judgments.</p>
+          <a class="out" target="_blank" rel="noopener noreferrer" href="https://github.com/moul1k/transciption_agent_eval/blob/main/docs/results/developer-audit-2026-10-20.md">Rubric experiment</a>
         </figure>
       </article>
 
@@ -62,6 +65,7 @@
           <p class="eyebrow">Search &amp; recommendation</p>
           <h3 id="musegraph-title">MuseGraph</h3>
           <p>A music search system that matches passages by melody, harmony, and rhythm across 3,867 tracks. DuckDB handles catalog lookup, passage alignment ranks musical matches, and a local model interprets requests outside the command grammar.</p>
+          <p><strong>What’s different.</strong> Whole-track similarity compresses a song into one representation. MuseGraph aligns individual passages and treats melody, harmony, and rhythm separately, so you can ask for a similar melody with different chords. On 40 held-out queries labeled by melodic intervals, passage alignment scored <strong>0.593 nDCG@10</strong> versus <strong>0.072</strong> for whole-track melodic cosine. The benchmark measures melodic matching under those labels.</p>
           <details class="technical-note">
             <summary>How follow-up queries work</summary>
             <p>For “more like result 2,” the FastAPI service resolves the reference from the previous ranked list. Python applies the active constraints, scores candidate passages, and saves session state after a valid plan executes.</p>
@@ -81,6 +85,17 @@
           </table>
           <a class="out" target="_blank" rel="noopener noreferrer" href="https://github.com/moul1k/MuseGraph/blob/main/docs/heldout-evaluation.md">Evaluation notes</a>
         </figure>
+      </article>
+
+      <article class="research-study featured-study" id="generated-cliches" aria-labelledby="cliches-title">
+        <div>
+          <p class="eyebrow">Ongoing research · With Maria Antoniak</p>
+          <h3 id="cliches-title">Generated Clichés</h3>
+        </div>
+        <div>
+          <p>We’re designing a study in which literary experts annotate clichés in model-generated fiction. Each annotation marks the shortest phrase the reader recognizes as overused. We plan to measure annotator agreement, examine how cliché use varies by genre and dialogue, and test whether models can identify the same spans.</p>
+          <a class="out" target="_blank" rel="noopener noreferrer" href="https://maria-antoniak.github.io/">Maria Antoniak</a>
+        </div>
       </article>
 
       <div class="project-index">
@@ -126,7 +141,7 @@
             <p class="eyebrow">Machine learning intern · CTO team</p>
           </header>
           <div class="experience-copy">
-            <p>I worked on multimodal models for political video ads during the 2024 U.S. election cycle, combining video frames, OCR, audio, and advertiser metadata. I also worked on entity resolution with fuzzy matching and named entity recognition.</p>
+            <p>I worked on multimodal machine learning for political video ads during the 2024 U.S. election cycle. Our published study combined TF-IDF features from Whisper transcripts and OCR with video features, and evaluated classifiers including logistic regression, support vector machines, and random forests. I also worked on candidate entity resolution using named entity recognition and fuzzy matching methods such as Levenshtein distance and Jaro–Winkler similarity.</p>
             <a class="out" target="_blank" rel="noopener noreferrer" href="https://www.ijcaonline.org/archives/volume186/number46/multi-modal-machine-learning-for-political-video-advertisement-analysis-integrating-audio-textual-and-visual-features/">Published paper</a>
           </div>
         </article>
@@ -136,7 +151,7 @@
             <p class="eyebrow">NLP research intern</p>
           </header>
           <div class="experience-copy">
-            <p>I developed a literary subgenre classifier for the Brown Corpus, combining a hierarchical attention network with lexical and syntactic features.</p>
+            <p>I developed a machine learning classifier for literary subgenres in the Brown Corpus. The project combined a Hierarchical Attention Network with TF-IDF, Latent Dirichlet Allocation (LDA) topic features, and SentenceTransformer embeddings.</p>
             <a class="out" target="_blank" rel="noopener noreferrer" href="https://github.com/moul1k/subgenre_classification">Repository</a>
           </div>
         </article>
@@ -146,12 +161,10 @@
     <section class="profile-section research" id="research" aria-labelledby="research-title">
       <header class="section-head"><h2 id="research-title">Research</h2></header>
       <div class="research-layout">
-        <article class="research-study">
-          <p class="eyebrow">Ongoing · With Maria Antoniak</p>
-          <h3>Generated Clichés</h3>
-          <p>We’re designing a study in which literary experts mark the shortest phrases they recognize as clichés in model-generated fiction. We plan to study where readers agree, how clichés vary by genre and dialogue, and whether models can recognize those same phrases.</p>
-          <a class="out" target="_blank" rel="noopener noreferrer" href="https://maria-antoniak.github.io/">Maria Antoniak</a>
-        </article>
+        <div class="research-current">
+          <p class="eyebrow">Current research</p>
+          <a href="#generated-cliches">Generated Clichés <span aria-hidden="true">↑</span></a>
+        </div>
         <section class="research-publications" aria-labelledby="publications-title">
           <h3 id="publications-title">Publications</h3>
           <ul>
@@ -170,6 +183,14 @@
           </ul>
         </details>
       </div>
+    </section>
+
+    <section class="profile-section education" id="education" aria-labelledby="education-title">
+      <header class="section-head"><h2 id="education-title">Education</h2></header>
+      <ul class="degrees">
+        <li><h3>University of Colorado Boulder</h3><p>M.S. in Data Science · In progress</p></li>
+        <li><h3>Indian Institute of Technology Kharagpur</h3><p>B.S. in Physics · 2025</p></li>
+      </ul>
     </section>
   </main>
 
